@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreamFlix - ซีรี่</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      background: #0a0a0d;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .hero-series {
+      min-height: 92vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(to right, rgba(0,0,0,0.92) 15%, rgba(0,0,0,0.55) 48%, rgba(0,0,0,0.85) 100%),
+        linear-gradient(to top, rgba(10,10,13,1) 0%, rgba(10,10,13,0.1) 30%, rgba(10,10,13,0.1) 100%),
+        url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      padding: 90px 0 70px;
+    }
+
+    .hero-series::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 75% 30%, rgba(229,9,20,0.15), transparent 30%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(229, 9, 20, 0.12);
+      border: 1px solid rgba(229, 9, 20, 0.35);
+      color: #ff5b66;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-size: 68px;
+      font-weight: 800;
+      line-height: 1.03;
+      margin-bottom: 18px;
+      text-shadow: 0 4px 20px rgba(0,0,0,0.45);
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      color: #dddddd;
+      line-height: 1.8;
+      max-width: 620px;
+      margin-bottom: 28px;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .hero-meta span {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #f2f2f2;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-hero-main {
+      background: #E50914;
+      color: white;
+      padding: 13px 24px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      border: none;
+      box-shadow: 0 10px 25px rgba(229, 9, 20, 0.35);
+      transition: 0.25s;
+    }
+
+    .btn-hero-main:hover {
+      background: #b20710;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .btn-hero-sub {
+      background: rgba(255,255,255,0.12);
+      color: white;
+      padding: 13px 24px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.12);
+      transition: 0.25s;
+    }
+
+    .btn-hero-sub:hover {
+      background: rgba(255,255,255,0.22);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .content-wrap {
+      position: relative;
+      margin-top: -80px;
+      z-index: 3;
+    }
+
+    .glass-panel {
+      background: linear-gradient(180deg, rgba(17,17,23,0.95), rgba(10,10,13,0.98));
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 24px;
+      padding: 30px 26px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+      backdrop-filter: blur(8px);
+    }
+
+    .section-head {
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      font-size: 42px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      color: #bdbdbd;
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .category-block {
+      margin-bottom: 42px;
+    }
+
+    .category-title {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .category-title .emoji {
+      font-size: 28px;
+    }
+
+    .series-card {
+      height: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #1a1f27 0%, #10141b 100%);
+      border: 1px solid rgba(255,255,255,0.05);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+      transition: all 0.35s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .series-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 22px 50px rgba(0,0,0,0.42);
+    }
+
+    .series-poster {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .series-poster img {
+      width: 100%;
+      height: 390px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+      background: #181d25;
+    }
+
+    .series-card:hover .series-poster img {
+      transform: scale(1.08);
+    }
+
+    .series-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.88), rgba(0,0,0,0.08));
+      display: flex;
+      align-items: end;
+      justify-content: center;
+      padding: 18px;
+      opacity: 0;
+      transition: 0.3s ease;
+    }
+
+    .series-card:hover .series-overlay {
+      opacity: 1;
+    }
+
+    .play-overlay-btn {
+      background: #E50914;
+      color: white;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 10px 25px rgba(229, 9, 20, 0.35);
+    }
+
+    .play-overlay-btn:hover {
+      background: #b20710;
+    }
+
+    .series-body {
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .series-top {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .series-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: #f2f2f2;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 999px;
+      padding: 5px 10px;
+    }
+
+    .series-name {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .series-desc {
+      color: #d5d5d5;
+      font-size: 14px;
+      line-height: 1.8;
+      min-height: 78px;
+      margin-bottom: 18px;
+    }
+
+    .series-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .series-actions button,
+    .series-actions a {
+      flex: 1;
+      text-align: center;
+    }
+
+    .btn-trailer {
+      background: #E50914;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: 0.25s;
+    }
+
+    .btn-trailer:hover {
+      background: #b20710;
+      transform: translateY(-2px);
+    }
+
+    .btn-detail {
+      background: rgba(255,255,255,0.08);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.25s;
+    }
+
+    .btn-detail:hover {
+      background: rgba(255,255,255,0.16);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .info-strip {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .info-box {
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.03));
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 18px;
+      padding: 18px 14px;
+      text-align: center;
+    }
+
+    .info-box h4 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #E50914;
+      margin-bottom: 6px;
+    }
+
+    .info-box p {
+      margin: 0;
+      color: #d7d7d7;
+      font-size: 14px;
+    }
+
+    .modal-content {
+      background: #0e1218;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.08);
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    .modal-header {
+      background: #121821;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 16px 20px;
+    }
+
+    .modal-title {
+      font-weight: 700;
+      color: white;
+    }
+
+    .btn-close {
+      filter: invert(1);
+    }
+
+    .ratio iframe {
+      border: 0;
+    }
+
+    footer {
+      padding: 30px 0 40px;
+      color: #9e9e9e;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    @media (max-width: 1200px) {
+      .hero-title {
+        font-size: 56px;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .hero-title {
+        font-size: 46px;
+      }
+
+      .info-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .series-poster img {
+        height: 360px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero-series {
+        min-height: 80vh;
+      }
+
+      .hero-title {
+        font-size: 36px;
+      }
+
+      .hero-desc {
+        font-size: 15px;
+      }
+
+      .section-title {
+        font-size: 32px;
+      }
+
+      .category-title {
+        font-size: 22px;
+      }
+
+      .info-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .series-poster img {
+        height: 320px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-black">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="Logo SPU SIT_White.png" alt="logo" style="height:50px;">
+        <span style="color:red; font-weight:bold; margin-left:10px;">StreamFlix</span>
+      </a>
+
+      <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+        <ul class="navbar-nav ms-4">
+          <li class="nav-item"><a class="nav-link" href="index.html">หน้าแรก</a></li>
+          <li class="nav-item"><a class="nav-link" href="movies.html">ภาพยนตร์</a></li>
+          <li class="nav-item"><a class="nav-link" href="series.html">ซีรี่</a></li>
+          <li class="nav-item"><a class="nav-link" href="popular.html">ยอดนิยม</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">ติดต่อ</a></li>
+          <li class="nav-item"><a class="nav-link" href="members.html">สมาชิก</a></li>
+        </ul>
+
+        <a href="login.html" class="login-btn">เข้าสู่ระบบ</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero-series">
+    <div class="container">
+      <div class="hero-inner">
+        <span class="hero-tag">STREAMFLIX SERIES • HOT NOW</span>
+        <h1 class="hero-title">ซีรี่สุดฮิต<br>กดดูตัวอย่างได้ทันที</h1>
+        <p class="hero-desc">
+          รวมซีรี่เกาหลีและซีรี่จีนที่กำลังมาแรงในสไตล์ Netflix
+          พร้อมเรื่องย่อสั้นๆ ดีไซน์พรีเมียม และสามารถกดดูตัวอย่างในเว็บได้ทันทีแบบไม่ต้องเด้งหน้าใหม่
+        </p>
+
+        <div class="hero-meta">
+          <span>8 เรื่องแนะนำ</span>
+          <span>ดูตัวอย่างในเว็บ</span>
+          <span>เกาหลี + จีน</span>
+          <span>Netflix Style</span>
+        </div>
+
+        <div class="hero-buttons">
+          <a href="#korean-series" class="btn-hero-main">เริ่มดูซีรี่</a>
+          <a href="#chinese-series" class="btn-hero-sub">ดูซีรี่จีน</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-wrap">
+    <div class="container">
+      <div class="glass-panel">
+        <div class="section-head">
+          <h2 class="section-title">แนะนำซีรี่ยอดนิยม</h2>
+          <p class="section-subtitle">เลือกดูได้ทั้งสายระทึกขวัญ แฟนตาซี ดราม่า และโรแมนติก พร้อมกดดูตัวอย่างแบบในเว็บ</p>
+        </div>
+
+        <div class="info-strip mb-5">
+          <div class="info-box">
+            <h4>8</h4>
+            <p>ซีรี่แนะนำ</p>
+          </div>
+          <div class="info-box">
+            <h4>2</h4>
+            <p>หมวดหลัก</p>
+          </div>
+          <div class="info-box">
+            <h4>HD</h4>
+            <p>Trailer Embed</p>
+          </div>
+          <div class="info-box">
+            <h4>LIVE</h4>
+            <p>ดูในเว็บได้เลย</p>
+          </div>
+        </div>
+
+        <div id="korean-series" class="category-block">
+          <h3 class="category-title"><span class="emoji">🔥</span> ซีรี่เกาหลี</h3>
+          <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+              <div class="series-card">
+                <div class="series-poster">
+                  <img 
+  src="https://img.youtube.com/vi/oqxAJKy0ii4/maxresdefault.jpg"
+  onerror="this.src='https://upload.wikimedia.org/wikipedia/en/0/0e/Squid_Game.jpg'"
+  alt="Squid Game">
+                  <div class="series-overlay">
+                    <button class="play-overlay-btn" data-bs-toggle="modal" data-bs-target="#trailerModal" data-title="Squid Game Trailer" data-video="https://www.youtube.com/embed/oqxAJKy0ii4?autoplay=1">▶ ดูตัวอย่าง</button>
+                  </div>
+                </div>
+                <div class="series-body">
+                  <div class="series-top">
+                    <span class="series-badge">2021</span>
+                    <span class="series-badge">Thriller</span>
+                    <span class="series-badge">★ 8.0</span>
+                  </div>
+                  <h5 class="series-name">Squid Game</h5>
+                  <p class="series-desc">เกมเอาชีวิตรอดสุดโหด ผู้เล่นทุกคนต้องเสี่ยงชีวิตเพื่อแลกกับเงินรางวัลก้อนโตในเกมเด็กที่โหดเกินจินตนาการ.</p>
+                  <div class="series-actions">
+                    <button class="btn-trailer" data-bs-toggle="modal" data-bs-target="#trailerModal" data-title="Squid Game Trailer" data-video="https://www.youtube.com/embed/oqxAJKy0ii4?autoplay=1">▶ Trailer</button>
+                    <a href="series-detail.html?series=squidgame" class="btn-detail">รายละเอียด</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <div class="series-card">
+                <div class="series-poster">
+                  <img 
+  src="https://img.youtube.com/vi/IN5TD4VRcSM/maxresdefault.jpg"
+  onerror="this.src='https://upload.wikimedia.org/wikipedia/en/6/6f/All_of_Us_Are_Dead.jpeg'">
+                  <div class="series-overlay">
+                    <button class="play-overlay-btn" data-bs-toggle="modal" data-bs-target="#trailerModal" data-title="All of Us Are Dead Trailer" data-video="https://www.youtube.com/embed/IN5TD4VRcSM?autoplay=1">▶ ดูตัวอย่าง</button>
+                  </div>
+                </div>
+                <div class="series-body">
+                  <div class="series-top">
+                    <span class="series-badge">2022</span>
+                    <span class="series-badge">Zombie</span>
+                    <span class="series-badge">★ 7.5</span>
+                  </div>
+                  <h5 class="series-name">All of Us Are Dead</h5>
+                  <p class="series-desc">นักเรียนต้องหนีตายจากฝูงซอมบี้ภายในโรงเรียน ขณะที่โลกภายนอกก็เต็มไปด้วยความโกลาหลและความหวาดกลัว.</p>
+                  <div class="series-actions">
+                    <button class="btn-trailer" data-bs-toggle="modal" data-bs-target="#trailerModal" data-title="All of Us Are Dead Trailer" data-video="https://www.youtube.com/embed/IN5TD4VRcSM?autoplay=1">▶ Trailer</button>
+                    <a href="series-detail.html?series=allofusaredead" class="btn-detail">รายละเอียด</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <div class="series-card">
+                <div class="series-poster">
+                 <img 
+  src="https://img.youtube.com/vi/tqVVrTvrI8U/maxresdefault.jpg"
+  onerror="this.src='https://upload.wikimedia.org/wikipedia/en/e/e0/The_Glory_%28TV_series%29.jpg'">
+                  <div class="series-overlay">
+                    <button class="play-overlay-btn" data-bs-toggle="modal" data-bs-target="#trailerModal" data-title="The Glory Trailer" data-video="https://www.youtube.com/embed/tqVVrTvrI8U?autoplay=1">▶ ดูตัวอย่าง</button>
+                  </div>
+                </div>
+                <div class="series-body">
+                  <div class="series-top">
+                    <span class="series-badge">2022</span>
+                    <span class="series-badge">Drama</span>
+                    <span class="series-badge">★ 8.1</span>
+                  </div>
+                  <h5 class="series-name">The Glory</h5>
+                  <p class="series-desc">หญิงสาวผู้เจ็บปวดจากอดีตกลับมาอย่างเยือกเย็น เพื่อวางแผนแก้แค้นทุกคนที่เคยทำลายชีวิตของเธอ.</p>
+                  <div class="series-actions">
+                    <button class="btn-trailer" data-bs-toggle="modal" data-bs-target="#trailerModal" data-title="The Glory Trailer" data-video="https://www.youtube.com/embed/tqVVrTvrI8U?autoplay=1">▶ Trailer</button>
+                    <a href="series-detail.html?series=theglory" class="btn-detail">รายละเอียด</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <div class="series-card">
+                <div class="series-poster">
+                  <img 
+  src="https://img.youtube.com/vi/S12-4mXCNj4/maxresdefault.jpg"
+  onerror="this.src='https://upload.wikimedia.org/wikipedia/en/9/9e/Vincenzo_%28TV_series%29.jpg'">
+                  <div class="series-overlay">
+                    <button class="play-overlay-btn" data-bs-toggle="modal" data-bs-target="#trailerModal" data-title="Vincenzo Trailer" data-video="https://www.youtube.com/embed/_J8tYxYB_YU?autoplay=1">▶ ดูตัวอย่าง</button>
+                  </div>
+                </div>
+                <div class="series-body">
+                  <div class="series-top">
+                    <span class="series-badge">2021</span>
+                    <span class="series-badge">Action</span>
+                    <span class="series-badge">★ 8.4</span>
+                  </div>
+                  <h5 class="series-name">Vincenzo</h5>
+                  <p class="series-desc">ทนายมาเฟียผู้เฉียบคมกลับเกาหลีใต้ พร้อมลงโทษคนชั่วในแบบที่ทั้งเท่ ดุ และสะใจเกินคาด.</p>
+                  <div class="series-actions">
+                    <button class="btn-trailer" data-bs-toggle="modal" data-bs-target="#trailerModal" data-title="Vincenzo Trailer" data-video="https://www.youtube.com/embed/_J8tYxYB_YU?autoplay=1">▶ Trailer</button>
+                    <a href="series-detail.html?series=vincenzo" class="btn-detail">รายละเอียด</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div id="chinese-series" class="category-block">
+          <h3 class="category-title"><span class="emoji">🔥</span> ซีรี่จีน</h3>
+          <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+              <div class="series-card">
+                <div class="series-poster">
+                  <img src="https://img.youtube.com/vi/tiwcMjH1dRw/maxresdefault.jpg" alt="Hidden Love" onerror="this.src='https://upload.wikimedia.org/wikipedia/en/5/5c/Hidden_Love_%282023_TV_series%29.jpg'">
+                  <div class="series-overlay">
+                    <button class="play-overlay-btn" data-bs-toggle="modal" data-bs-target="#trailerModal" data-title="Hidden Love Trailer" data-video="https://www.youtube.com/embed/tiwcMjH1dRw?autoplay=1">▶ ดูตัวอย่าง</button>
+                  </div>
+                </div>
+                <div class="series-body">
+                  <div class="series-top">
+                    <span class="series-badge">2023</span>
+                    <span class="series-badge">Romance</span>
+                    <span class="series-badge">★ 8.6</span>
+                  </div>
+                  <h5 class="series-name">Hidden Love</h5>
+                  <p class="series-desc">ความรู้สึกเล็กๆ ในวัยเรียนค่อยๆ เติบโตเป็นความรักที่อ่อนโยน ละมุน และทำให้คนดูยิ้มตามตลอดเรื่อง.</p>
+                  <div class="series-actions">
+                    <button class="btn-trailer" data-bs-toggle="modal" data-bs-target="#trailerModal" data-title="Hidden Love Trailer" data-video="https://www.youtube.com/embed/tiwcMjH1dRw?autoplay=1">▶ Trailer</button>
+                    <a href="series-detail.html?series=hiddenlove" class="btn-detail">รายละเอียด</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <div class="series-card">
+                <div class="series-poster">
+                 <img src="https://img.youtube.com/vi/HrUeOw7zL40/maxresdefault.jpg" alt="Love Between Fairy and Devil" onerror="this.src='https://upload.wikimedia.org/wikipedia/en/2/28/Love_Between_Fairy_and_Devil.jpg'">
+                  <div class="series-overlay">
+                    <button class="play-overlay-btn" data-bs-toggle="modal" data-bs-target="#trailerModal" data-title="Love Between Fairy and Devil Trailer" data-video="https://www.youtube.com/embed/HrUeOw7zL40?autoplay=1">▶ ดูตัวอย่าง</button>
+                  </div>
+                </div>
+                <div class="series-body">
+                  <div class="series-top">
+                    <span class="series-badge">2022</span>
+                    <span class="series-badge">Fantasy</span>
+                    <span class="series-badge">★ 8.3</span>
+                  </div>
+                  <h5 class="series-name">Love Between Fairy</h5>
+                  <p class="series-desc">ซีรี่แฟนตาซีโรแมนติกที่เล่าเรื่องความรักระหว่างปีศาจกับนางฟ้าได้อย่างอลังการและชวนอินสุดๆ.</p>
+                  <div class="series-actions">
+                    <button class="btn-trailer" data-bs-toggle="modal" data-bs-target="#trailerModal" data-title="Love Between Fairy and Devil Trailer" data-video="https://www.youtube.com/embed/HrUeOw7zL40?autoplay=1">▶ Trailer</button>
+                    <a href="series-detail.html?series=lovebetweenfairy" class="btn-detail">รายละเอียด</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <div class="series-card">
+                <div class="series-poster">
+                 <img src="https://img.youtube.com/vi/rAsP69G5rWQ/maxresdefault.jpg"  alt="The Untamed">
+                  <div class="series-overlay">
+                    <button class="play-overlay-btn" data-bs-toggle="modal" data-bs-target="#trailerModal" data-title="The Untamed Trailer" data-video="https://www.youtube.com/embed/mXK5voXh6fk?autoplay=1">▶ ดูตัวอย่าง</button>
+                  </div>
+                </div>
+                <div class="series-body">
+                  <div class="series-top">
+                    <span class="series-badge">2019</span>
+                    <span class="series-badge">Fantasy</span>
+                    <span class="series-badge">★ 8.8</span>
+                  </div>
+                  <h5 class="series-name">The Untamed</h5>
+                  <p class="series-desc">เรื่องราวยุทธภพ ความลับ การต่อสู้ และมิตรภาพที่เข้มข้นมาก จนกลายเป็นซีรี่โปรดของใครหลายคน.</p>
+                  <div class="series-actions">
+                    <button class="btn-trailer" data-bs-toggle="modal" data-bs-target="#trailerModal" data-title="The Untamed Trailer" data-video="https://www.youtube.com/embed/mXK5voXh6fk?autoplay=1">▶ Trailer</button>
+                    <a href="series-detail.html?series=theuntamed" class="btn-detail">รายละเอียด</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <div class="series-card">
+                <div class="series-poster">
+                  <img src="https://img.youtube.com/vi/UHdijVtMz5I/maxresdefault.jpg" alt="Go Ahead" onerror="this.src='https://upload.wikimedia.org/wikipedia/en/3/3f/Go_Ahead_%282020_TV_series%29.jpg'">
+                  <div class="series-overlay">
+                    <button class="play-overlay-btn" data-bs-toggle="modal" data-bs-target="#trailerModal" data-title="Go Ahead Trailer" data-video="https://www.youtube.com/embed/UHdijVtMz5I?autoplay=1">▶ ดูตัวอย่าง</button>
+                  </div>
+                </div>
+                <div class="series-body">
+                  <div class="series-top">
+                    <span class="series-badge">2020</span>
+                    <span class="series-badge">Family</span>
+                    <span class="series-badge">★ 8.5</span>
+                  </div>
+                  <h5 class="series-name">Go Ahead</h5>
+                  <p class="series-desc">เรื่องราวครอบครัวที่ไม่ใช่สายเลือดเดียวกัน แต่กลับรักและผูกพันกันมากกว่าคนในครอบครัวแท้ๆ.</p>
+                  <div class="series-actions">
+                    <button class="btn-trailer" data-bs-toggle="modal" data-bs-target="#trailerModal" data-title="Go Ahead Trailer" data-video="https://www.youtube.com/embed/UHdijVtMz5I?autoplay=1">▶ Trailer</button>
+                    <a href="series-detail.html?series=goahead" class="btn-detail">รายละเอียด</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Trailer Modal -->
+  <div class="modal fade" id="trailerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="trailerTitle">ตัวอย่างซีรี่</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0">
+          <div class="ratio ratio-16x9">
+            <iframe id="trailerFrame" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 StreamFlix | 
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const currentPage = window.location.pathname.split("/").pop() || "index.html";
+
+    document.querySelectorAll(".nav-link").forEach(link => {
+      if (link.getAttribute("href") === currentPage) {
+        link.classList.add("active", "text-danger");
+      }
+    });
+
+    const trailerModal = document.getElementById('trailerModal');
+    const trailerFrame = document.getElementById('trailerFrame');
+    const trailerTitle = document.getElementById('trailerTitle');
+
+    trailerModal.addEventListener('show.bs.modal', function (event) {
+      const button = event.relatedTarget;
+      const video = button.getAttribute('data-video');
+      const title = button.getAttribute('data-title');
+
+      trailerFrame.src = video;
+      trailerTitle.textContent = title;
+    });
+
+    trailerModal.addEventListener('hidden.bs.modal', function () {
+      trailerFrame.src = "";
+    });
+  </script>
+
+</body>
+</html>

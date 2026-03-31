@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreamFlix - รายละเอียดซีรี่</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body{
+      background:#0b0b0f;
+      color:white;
+      font-family:'Poppins',sans-serif;
+      margin:0;
+    }
+
+    .detail-hero{
+      min-height:100vh;
+      background-size:cover;
+      background-position:center;
+      position:relative;
+      display:flex;
+      align-items:center;
+    }
+
+    .detail-hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to right, rgba(0,0,0,0.92) 20%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0.88) 100%);
+    }
+
+    .detail-content{
+      position:relative;
+      z-index:2;
+      padding:60px 0;
+    }
+
+    .poster-img{
+      width:100%;
+      max-width:320px;
+      border-radius:18px;
+      box-shadow:0 20px 50px rgba(0,0,0,0.45);
+    }
+
+    .detail-title{
+      font-size:52px;
+      font-weight:800;
+      margin-bottom:16px;
+    }
+
+    .detail-meta{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-bottom:20px;
+    }
+
+    .detail-meta span{
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.08);
+      padding:8px 14px;
+      border-radius:999px;
+      font-size:14px;
+    }
+
+    .detail-desc{
+      color:#dddddd;
+      line-height:1.9;
+      font-size:16px;
+      margin-bottom:24px;
+      max-width:800px;
+    }
+
+    .info-box{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.06);
+      border-radius:16px;
+      padding:20px;
+      margin-top:20px;
+    }
+
+    .info-box h5{
+      font-weight:700;
+      margin-bottom:10px;
+    }
+
+    .btn-red{
+      background:#E50914;
+      color:white;
+      border:none;
+      padding:12px 22px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:600;
+      display:inline-block;
+    }
+
+    .btn-red:hover{
+      background:#b20710;
+      color:white;
+    }
+
+    .btn-dark2{
+      background:rgba(255,255,255,0.12);
+      color:white;
+      border:1px solid rgba(255,255,255,0.12);
+      padding:12px 22px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:600;
+      display:inline-block;
+    }
+
+    .btn-dark2:hover{
+      background:rgba(255,255,255,0.2);
+      color:white;
+    }
+
+    .trailer-box{
+      margin-top:28px;
+      border-radius:18px;
+      overflow:hidden;
+      box-shadow:0 18px 40px rgba(0,0,0,0.35);
+    }
+
+    @media (max-width: 768px){
+      .detail-title{
+        font-size:38px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-black">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="Logo SPU SIT_White.png" alt="logo" style="height:50px;">
+        <span style="color:red; font-weight:bold; margin-left:10px;">StreamFlix</span>
+      </a>
+
+      <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-between" id="navbarNav">
+        <ul class="navbar-nav ms-4">
+          <li class="nav-item"><a class="nav-link" href="index.html">หน้าแรก</a></li>
+          <li class="nav-item"><a class="nav-link" href="movies.html">ภาพยนตร์</a></li>
+          <li class="nav-item"><a class="nav-link" href="series.html">ซีรี่</a></li>
+          <li class="nav-item"><a class="nav-link" href="popular.html">ยอดนิยม</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">ติดต่อ</a></li>
+          <li class="nav-item"><a class="nav-link" href="members.html">สมาชิก</a></li>
+        </ul>
+
+        <a href="login.html" class="login-btn">เข้าสู่ระบบ</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="detail-hero" id="hero">
+    <div class="container detail-content">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-4 text-center">
+          <img id="poster" class="poster-img" src="" alt="poster">
+        </div>
+
+        <div class="col-lg-8">
+          <h1 id="title" class="detail-title">ชื่อซีรี่</h1>
+
+          <div class="detail-meta">
+            <span id="year"></span>
+            <span id="genre"></span>
+            <span id="rating"></span>
+            <span id="country"></span>
+          </div>
+
+          <p id="desc" class="detail-desc"></p>
+
+          <div class="d-flex gap-3 flex-wrap">
+            <a href="series.html" class="btn-dark2">← กลับหน้าซีรี่</a>
+            <a href="#trailerSection" class="btn-red">ดูตัวอย่าง</a>
+          </div>
+
+          <div class="info-box">
+            <h5>เรื่องย่อ</h5>
+            <p id="story" class="mb-0"></p>
+          </div>
+
+          <div class="info-box">
+            <h5>นักแสดงเด่น</h5>
+            <p id="cast" class="mb-0"></p>
+          </div>
+        </div>
+      </div>
+
+      <div id="trailerSection" class="trailer-box mt-5">
+        <div class="ratio ratio-16x9">
+          <iframe id="video" src="" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const data = {
+      squidgame:{
+        title:"Squid Game",
+        year:"2021",
+        genre:"Thriller / Survival",
+        rating:"★ 8.0",
+        country:"เกาหลีใต้",
+        img:"https://img.youtube.com/vi/oqxAJKy0ii4/maxresdefault.jpg",
+        desc:"ซีรี่เอาชีวิตรอดสุดระทึกที่เล่าเรื่องของผู้คนติดหนี้จำนวนมาก และต้องเข้าร่วมเกมลึกลับเพื่อชิงเงินรางวัลมหาศาล โดยมีชีวิตเป็นเดิมพัน",
+        story:"ผู้เล่นหลายร้อยคนถูกเชิญเข้าสู่การแข่งขันเกมเด็กที่ดูธรรมดา แต่ทุกด่านกลับซ่อนความโหดร้ายไว้ ผู้แพ้ต้องตาย ผู้ชนะเพียงคนเดียวจะได้เงินก้อนโต เรื่องนี้สะท้อนความเหลื่อมล้ำในสังคมได้อย่างเข้มข้น",
+        cast:"Lee Jung-jae, Park Hae-soo, Wi Ha-joon, Jung Ho-yeon",
+        video:"https://www.youtube.com/embed/oqxAJKy0ii4"
+      },
+      allofusaredead:{
+        title:"All of Us Are Dead",
+        year:"2022",
+        genre:"Zombie / Horror",
+        rating:"★ 7.5",
+        country:"เกาหลีใต้",
+        img:"https://img.youtube.com/vi/IN5TD4VRcSM/maxresdefault.jpg",
+        desc:"นักเรียนมัธยมต้องติดอยู่ในโรงเรียนเมื่อเกิดการระบาดของไวรัสซอมบี้ และต้องหาทางเอาชีวิตรอด",
+        story:"โรงเรียนมัธยมแห่งหนึ่งกลายเป็นศูนย์กลางการระบาดของเชื้อซอมบี้ นักเรียนที่รอดชีวิตต้องจับมือกันหนีออกจากอาคารที่เต็มไปด้วยอันตราย ท่ามกลางความกลัวและความสิ้นหวัง",
+        cast:"Park Ji-hu, Yoon Chan-young, Cho Yi-hyun, Lomon",
+        video:"https://www.youtube.com/embed/IN5TD4VRcSM"
+      },
+      theglory:{
+        title:"The Glory",
+        year:"2022",
+        genre:"Drama / Revenge",
+        rating:"★ 8.1",
+        country:"เกาหลีใต้",
+        img:"https://img.youtube.com/vi/tqVVrTvrI8U/maxresdefault.jpg",
+        desc:"หญิงสาวผู้เจ็บปวดจากอดีตกลับมาเพื่อล้างแค้นทุกคนที่เคยทำลายชีวิตของเธอ",
+        story:"มุนดงอึนใช้เวลาหลายปีวางแผนแก้แค้นอดีตเพื่อนร่วมชั้นที่เคยทำร้ายเธออย่างโหดร้าย เธอค่อยๆ เข้าใกล้ชีวิตของพวกเขาทีละน้อย จนเรื่องราวเข้มข้นและกดดันขึ้นเรื่อยๆ",
+        cast:"Song Hye-kyo, Lee Do-hyun, Lim Ji-yeon, Yeom Hye-ran",
+        video:"https://www.youtube.com/embed/tqVVrTvrI8U"
+      },
+      vincenzo:{
+        title:"Vincenzo",
+        year:"2021",
+        genre:"Action / Comedy / Crime",
+        rating:"★ 8.4",
+        country:"เกาหลีใต้",
+        img:"https://img.youtube.com/vi/_J8tYxYB_YU/maxresdefault.jpg",
+        desc:"ทนายมาเฟียผู้เฉียบคมกลับเกาหลีใต้ พร้อมลงโทษคนชั่วในแบบที่ทั้งเท่และเด็ดขาด",
+        story:"วินเชนโซ คาสซาโน กลับเกาหลีเพื่อจัดการเรื่องทองคำที่ซ่อนอยู่ใต้ตึกกึมกาพลาซ่า แต่กลับต้องพัวพันกับการต่อสู้กับองค์กรชั่วร้าย เรื่องนี้ผสมแอ็กชัน อาชญากรรม และคอมเมดี้ได้อย่างลงตัว",
+        cast:"Song Joong-ki, Jeon Yeo-been, Ok Taec-yeon",
+        video:"https://www.youtube.com/embed/_J8tYxYB_YU"
+      },
+     hiddenlove:{
+    title:"Hidden Love",
+    year:"2023",
+    genre:"Romance / Youth",
+    rating:"★ 8.6",
+    country:"จีน",
+    img:"https://img.youtube.com/vi/tiwcMjH1dRw/hqdefault.jpg",
+    desc:"ซีรี่รักวัยรุ่นสุดละมุนที่เล่าเรื่องความรู้สึกแอบรักซึ่งค่อยๆ เติบโตเป็นความรักที่จริงใจ",
+    story:"ซางจื้อแอบชอบต้วนเจียสวี่ เพื่อนของพี่ชายมาตั้งแต่เด็ก เมื่อเวลาผ่านไปทั้งคู่ได้กลับมาใกล้ชิดกันอีกครั้ง ความสัมพันธ์ค่อยๆ เติบโตจากความผูกพันเป็นความรักที่นุ่มนวลและอบอุ่นหัวใจ",
+    cast:"Zhao Lusi, Chen Zheyuan, Victor Ma",
+    video:"https://www.youtube.com/embed/tiwcMjH1dRw"
+  },
+
+  lovebetweenfairy:{
+    title:"Love Between Fairy and Devil",
+    year:"2022",
+    genre:"Fantasy / Romance",
+    rating:"★ 8.3",
+    country:"จีน",
+    img:"https://img.youtube.com/vi/HrUeOw7zL40/hqdefault.jpg",
+    desc:"ซีรี่แฟนตาซีโรแมนติกที่มีภาพสวยอลังการ และเล่าเรื่องความรักระหว่างปีศาจกับนางฟ้า",
+    story:"เสี่ยวหลานฮวากับตงฟางชิงชางต้องมาเชื่อมชะตากันโดยไม่คาดคิด ความสัมพันธ์ที่เริ่มต้นอย่างขัดแย้งค่อยๆ พัฒนาเป็นความรักท่ามกลางสงครามและโชคชะตา",
+    cast:"Esther Yu, Dylan Wang, Zhang Linghe",
+    video:"https://www.youtube.com/embed/HrUeOw7zL40"
+  },
+
+  theuntamed:{
+    title:"The Untamed",
+    year:"2019",
+    genre:"Fantasy / Action",
+    rating:"★ 8.8",
+    country:"จีน",
+    img:"https://img.youtube.com/vi/rAsP69G5rWQ/maxresdefault.jpg",
+    desc:"ซีรี่แนวยุทธภพที่เล่าเรื่องมิตรภาพ ความลับ และการต่อสู้สุดเข้มข้น",
+    story:"เว่ยอู๋เซี่ยนและหลานวั่งจีต้องร่วมมือกันเปิดเผยความจริงในยุทธภพที่เต็มไปด้วยความลับ ความสัมพันธ์ของทั้งคู่ค่อยๆ เติบโตผ่านเหตุการณ์อันตรายมากมาย",
+    cast:"Xiao Zhan, Wang Yibo",
+    video:"https://www.youtube.com/embed/mXK5voXh6fk"
+  },
+
+  goahead:{
+    title:"Go Ahead",
+    year:"2020",
+    genre:"Family / Drama",
+    rating:"★ 8.5",
+    country:"จีน",
+    img:"https://img.youtube.com/vi/UHdijVtMz5I/hqdefault.jpg",
+    desc:"ซีรี่ครอบครัวอบอุ่นหัวใจ ที่เล่าเรื่องของคนสามคนซึ่งไม่ได้มีสายเลือดเดียวกัน แต่เติบโตมาด้วยความรัก",
+    story:"เด็กสามคนที่มีบาดแผลชีวิตต่างกันได้เติบโตมาในบ้านที่เต็มไปด้วยความรัก แม้เวลาจะเปลี่ยนและเส้นทางชีวิตต่างกัน แต่สายใยครอบครัวยังคงอยู่",
+    cast:"Tan Songyun, Song Weilong, Zhang Xincheng",
+    video:"https://www.youtube.com/embed/UHdijVtMz5I"
+  }
+
+};
+
+    const key = new URLSearchParams(window.location.search).get("series");
+    const item = data[key] || data.squidgame;
+
+    document.getElementById("title").innerText = item.title;
+    document.getElementById("year").innerText = item.year;
+    document.getElementById("genre").innerText = item.genre;
+    document.getElementById("rating").innerText = item.rating;
+    document.getElementById("country").innerText = item.country;
+    document.getElementById("desc").innerText = item.desc;
+    document.getElementById("story").innerText = item.story;
+    document.getElementById("cast").innerText = item.cast;
+    document.getElementById("poster").src = item.img;
+    document.getElementById("poster").alt = item.title;
+    document.getElementById("video").src = item.video;
+    document.getElementById("hero").style.backgroundImage = `url(${item.img})`;
+
+    const currentPage = window.location.pathname.split("/").pop() || "index.html";
+    document.querySelectorAll(".nav-link").forEach(link => {
+      if (link.getAttribute("href") === currentPage) {
+        link.classList.add("active", "text-danger");
+      }
+    });
+  </script>
+
+</body>
+</html>
